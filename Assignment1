@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 10
+
+char buffer[SIZE];
+int front = 0;
+int rear = -1;
+int count = 0;
+
+void init() {
+    front = 0;
+    rear = -1;
+    count = 0;
+}
+
+int isFull() {
+    return count == SIZE;
+}
+
+int isEmpty() {
+    return count == 0;
+}
+
+void enqueue(char value) {
+    if (isFull()) {
+        printf("Overflow!\n");
+        return;
+    }
+    rear = (rear + 1) % SIZE;
+    buffer[rear] = value;
+    count++;
+}
+
+char dequeue() {
+    if (isEmpty()) {
+        printf("Underflow!\n");
+        return '\0';
+    }
+    char value = buffer[front];
+    front = (front + 1) % SIZE;
+    count--;
+    return value;
+}
+
+int main() {
+    char name[100];
+    char result[100];
+    int i = 0;
+
+    init();
+
+    printf("Enter your name: ");
+    scanf("%s", name);
+    strcat(name, "CE-ESY");
+    for (int j = 0; name[j] != '\0'; j++) {
+        enqueue(name[j]);
+    }
+    
+    while (!isEmpty()) {
+        result[i++] = dequeue();
+    }
+    result[i] = '\0';
+
+    printf("Result: %s\n", result);
+
+    if (isEmpty()) {
+        printf("Buffer is now empty\n");
+    }
+
+    return 0;
+}
